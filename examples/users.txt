@@ -1,0 +1,9 @@
+# Никнейм;пол;возраст
+Zorro;M;42
+Anna;Ж;21
+Alex;MALE;30
+Alex;FEMALE;18
+Boris;1;25
+Alex;true;20
+Anna;F;21
+Mila;0;24

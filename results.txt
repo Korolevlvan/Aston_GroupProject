@@ -1,0 +1,9 @@
+# По никнейму, полу и возрасту. Записей: 8
+Alex;MALE;20
+Alex;MALE;30
+Alex;FEMALE;18
+Anna;FEMALE;21
+Anna;FEMALE;21
+Boris;MALE;25
+Mila;FEMALE;24
+Zorro;MALE;42

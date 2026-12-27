@@ -1,69 +1,38 @@
 package streamFill;
 
 import model.User;
+import validator.UserValidator;
 
 import java.util.Random;
+
 public final class UserFiller {
-
     private static final Random RANDOM = new Random();
-
-    private static final String[] MALE_NAMES = {
-            "alex", "boris", "ivan", "oleg", "pavel", "roman", "sergey", "timur"
-    };
-    private static final String[] FEMALE_NAMES = {
-            "anna", "dasha", "elena", "irina", "maria", "olga", "sveta", "vera"
+    private static final String[] SAMPLE_NAMES = {
+            "ShadowComrade", "XavierWolf", "Skade", "BrightonRock", "Scorpion",
+            "JudasPriest", "ZZTop", "U2", "IronMaiden", "DreamTheater"
     };
 
     private UserFiller() {
     }
 
     public static User parse(String line) {
-        String[] parts = line.split(";");
+        String[] parts = line.split(";", -1);
         if (parts.length != 3) {
-            throw new IllegalArgumentException(
-                    "ожидается формат 'никнейм;пол;возраст', получено: " + line.trim());
+            throw new IllegalArgumentException("Ожидается формат никнейм;пол;возраст.");
         }
-
-        String nickname = parts[0].trim();
-        boolean male = parseGender(parts[1].trim());
-        int age = parseAge(parts[2].trim());
-
-        // Валидация полей — внутри User.Builder.build()
         return User.builder()
-                .nickname(nickname)
-                .male(male)
-                .age(age)
+                .nickname(parts[0])
+                .gender(parts[1])
+                .age(UserValidator.validateAge(parts[2]))
                 .build();
     }
 
-    private static boolean parseGender(String value) {
-        if (value.equalsIgnoreCase("true")) {
-            return true;
-        }
-        if (value.equalsIgnoreCase("false")) {
-            return false;
-        }
-        throw new IllegalArgumentException("пол должен быть true или false, получено: " + value);
-    }
-
-    private static int parseAge(String value) {
-        try {
-            return Integer.parseInt(value);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("возраст должен быть числом, получено: " + value);
-        }
-    }
-
     public static User random() {
-        boolean male = RANDOM.nextBoolean();
-        String nickname = (male ? MALE_NAMES : FEMALE_NAMES)[RANDOM.nextInt(MALE_NAMES.length)]
-                + RANDOM.nextInt(100);
-        int age = RANDOM.nextInt(80);
-
+        String name = SAMPLE_NAMES[RANDOM.nextInt(SAMPLE_NAMES.length)];
         return User.builder()
-                .nickname(nickname)
-                .male(male)
-                .age(age)
+                .nickname(name + "_" + (100 + RANDOM.nextInt(900)))
+                .gender(RANDOM.nextBoolean() ? User.MALE : User.FEMALE)
+                .age(14 + RANDOM.nextInt(42))
                 .build();
     }
 }

@@ -1,21 +1,26 @@
 package model;
 
+import validator.UserValidator;
+
 import java.util.Comparator;
 import java.util.Objects;
 
 public final class User implements Comparable<User> {
+    public static final String MALE = UserValidator.MALE;
+    public static final String FEMALE = UserValidator.FEMALE;
+
     public static final Comparator<User> BY_ALL_FIELDS = User::compareTo;
     public static final Comparator<User> BY_AGE =
             (first, second) -> Integer.compare(first.age, second.age);
 
     private final String nickname;
-    private final boolean male;
+    private final String gender;
     private final int age;
 
     private User(Builder builder) {
-        this.nickname = builder.nickname.trim();
-        this.male = builder.male;
-        this.age = builder.age;
+        this.nickname = UserValidator.validateNickname(builder.nickname);
+        this.gender = UserValidator.validateGender(builder.gender);
+        this.age = UserValidator.validateAge(builder.age);
     }
 
     public static Builder builder() {
@@ -26,8 +31,12 @@ public final class User implements Comparable<User> {
         return nickname;
     }
 
+    public String getGender() {
+        return gender;
+    }
+
     public boolean isMale() {
-        return male;
+        return MALE.equals(gender);
     }
 
     public int getAge() {
@@ -43,7 +52,7 @@ public final class User implements Comparable<User> {
         }
 
         // При одинаковых никнеймах мужчины идут первыми.
-        result = Boolean.compare(other.male, male);
+        result = other.gender.compareTo(gender);
         if (result != 0) {
             return result;
         }
@@ -60,24 +69,23 @@ public final class User implements Comparable<User> {
             return false;
         }
         User other = (User) obj;
-        return age == other.age && male == other.male && nickname.equals(other.nickname);
+        return age == other.age && gender.equals(other.gender) && nickname.equals(other.nickname);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nickname, male, age);
+        return Objects.hash(nickname, gender, age);
     }
 
     @Override
     public String toString() {
-        String gender = male ? "MALE" : "FEMALE";
         return "User{nickname='" + nickname + "', gender=" + gender + ", age=" + age + "}";
     }
 
     public static final class Builder {
         private String nickname;
-        // null означает, что поле пропущено. Значения false и 0 допустимы.
-        private Boolean male;
+        private String gender;
+        // null означает, что возраст не указали. Ноль допустим.
         private Integer age;
 
         public Builder nickname(String nickname) {
@@ -85,10 +93,14 @@ public final class User implements Comparable<User> {
             return this;
         }
 
-        // true — мужской пол, false — женский.
-        public Builder male(boolean male) {
-            this.male = male;
+        public Builder gender(String gender) {
+            this.gender = gender;
             return this;
+        }
+
+        // Поддерживаем и булевы значения для совместимости со старым вводом.
+        public Builder male(boolean male) {
+            return gender(male ? MALE : FEMALE);
         }
 
         public Builder age(int age) {
@@ -97,17 +109,8 @@ public final class User implements Comparable<User> {
         }
 
         public User build() {
-            if (nickname == null || nickname.trim().isEmpty()) {
-                throw new IllegalArgumentException("Укажите непустой никнейм");
-            }
-            if (male == null) {
-                throw new IllegalArgumentException("Укажите пол");
-            }
             if (age == null) {
                 throw new IllegalArgumentException("Укажите возраст");
-            }
-            if (age < 0) {
-                throw new IllegalArgumentException("Возраст не может быть отрицательным");
             }
             return new User(this);
         }
