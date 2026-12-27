@@ -49,7 +49,7 @@ public final class Sort {
     }
     public static <T> void sortByEvenField(List<T> list, ToIntFunction<T> fieldExtractor, Comparator<T> comparator){
         List<T> evens = new ArrayList<>();
-        for(T items : list){
+        for(T item : list){
             if(fieldExtractor.applyAsInt(item) %2 ==0){
                 evens.add(item);
             }

@@ -19,7 +19,7 @@ public final class StreamFiller {
     public static <T> CustomList<T> fromFile(Path path, Function<String, T> parser,int count){
         try(Stream<String> lines = Files.lines(path)){
             return lines
-                    .filer(line-> !line.isBlank())
+                    .filter(line-> !line.isBlank())
                     .map(line -> tryParse(parser, line))
                     .flatMap(Optional::stream)
                     .limit(count)
@@ -32,7 +32,7 @@ public final class StreamFiller {
     public static <T> CustomList<T> random(Supplier<T> generator, int count){
         return Stream.generate(generator)
                 .limit(count)
-                .collect(customList::new, CustomList::add, CustomList::addAll);
+                .collect(CustomList::new, CustomList::add, CustomList::addAll);
     }
     //руковвод
     public static <T> CustomList<T> manual(Scanner scanner, Function<String, T> parser, int count) {
