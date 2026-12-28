@@ -32,11 +32,9 @@ class RandomFillStrategyTest {
     }
 
     @Test
-    void fillWithZeroCountReturnsEmptyList() {
-        List<User> users = strategy.fill(0);
-
-        assertNotNull(users);
-        assertTrue(users.isEmpty());
+    void fillThrowsExceptionWhenCountIsZero() {
+        assertThrows(IllegalArgumentException.class,
+                () -> strategy.fill(0));
     }
 
     @Test

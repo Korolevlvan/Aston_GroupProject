@@ -53,7 +53,7 @@ class SortTest {
 
     @Test
     void sortByEvenFieldHandlesNullEmptyAndSingleElement() {
-        assertDoesNotThrow(() -> Sort.sortByEvenField(null, Integer::intValue, Comparator.naturalOrder()));
+        assertDoesNotThrow(() -> Sort.<Integer>sortByEvenField(null, Integer::intValue, Comparator.naturalOrder()));
 
         List<Integer> empty = new ArrayList<>();
         Sort.sortByEvenField(empty, Integer::intValue, Comparator.naturalOrder());
