@@ -50,7 +50,7 @@ public final class Sort {
     }
 
     public static <T> void sortByEvenField(List<T> list, ToIntFunction<T> fieldExtractor,
-                                            Comparator<T> comparator) {
+                                           Comparator<T> comparator) {
         if (list == null || list.size() < 2) {
             return;
         }
